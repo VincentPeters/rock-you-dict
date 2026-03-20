@@ -37,7 +37,7 @@ async function runSearch({ query, matchType, caseSensitive, chunkCount }) {
     const id = String(i).padStart(4, '0');
     let text;
     try {
-      const resp = await fetch(`data/chunks/${id}.txt`);
+      const resp = await fetch(`../data/chunks/${id}.txt`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       text = await resp.text();
     } catch (err) {

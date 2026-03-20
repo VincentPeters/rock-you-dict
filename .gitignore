@@ -2,3 +2,4 @@ rockyou.txt
 node_modules/
 .omc/
 .claude/
+.playwright-mcp
