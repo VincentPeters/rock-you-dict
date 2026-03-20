@@ -1,0 +1,1023 @@
+{
+  "totalEntries": 14344391,
+  "uniqueCount": 14344391,
+  "lengthDistribution": {
+    "0": 1,
+    "1": 45,
+    "2": 335,
+    "3": 2461,
+    "4": 17899,
+    "5": 259169,
+    "6": 1947798,
+    "7": 2506271,
+    "8": 2966037,
+    "9": 2191039,
+    "10": 2013695,
+    "11": 866035,
+    "12": 555350,
+    "13": 364174,
+    "14": 248527,
+    "15": 161213,
+    "16": 118406,
+    "17": 36884,
+    "18": 23769,
+    "19": 15567,
+    "20": 13069,
+    "21": 7850,
+    "22": 6156,
+    "23": 4849,
+    "24": 4237,
+    "25": 2950,
+    "26": 2249,
+    "27": 1811,
+    "28": 1198,
+    "29": 785,
+    "30": 992,
+    "31": 469,
+    "32": 407,
+    "33": 296,
+    "34": 193,
+    "35": 131,
+    "36": 188,
+    "37": 81,
+    "38": 67,
+    "39": 118,
+    "40": 55,
+    "41": 46,
+    "42": 81,
+    "43": 43,
+    "44": 31,
+    "45": 56,
+    "46": 25,
+    "47": 23,
+    "48": 40,
+    "49": 18,
+    "50": 26,
+    "51": 22,
+    "52": 16,
+    "53": 16,
+    "54": 27,
+    "55": 28,
+    "56": 17,
+    "57": 17,
+    "58": 18,
+    "59": 9,
+    "60": 20,
+    "61": 21,
+    "62": 8,
+    "63": 16,
+    "64": 17,
+    "65": 7,
+    "66": 12,
+    "67": 12,
+    "68": 8,
+    "69": 23,
+    "70": 16,
+    "71": 45,
+    "72": 8,
+    "73": 7,
+    "74": 12,
+    "75": 11,
+    "76": 6,
+    "77": 4,
+    "78": 5,
+    "79": 6,
+    "80": 7,
+    "81": 6,
+    "82": 4,
+    "83": 3,
+    "84": 9,
+    "85": 4,
+    "86": 1,
+    "87": 5,
+    "88": 4,
+    "89": 1,
+    "90": 2,
+    "91": 3,
+    "92": 2,
+    "93": 1,
+    "94": 3,
+    "95": 3,
+    "96": 4,
+    "97": 1,
+    "98": 2,
+    "99": 1,
+    "100": 1,
+    "101": 6,
+    "102": 2,
+    "103": 2,
+    "104": 2,
+    "105": 1,
+    "106": 1,
+    "108": 3,
+    "109": 2,
+    "111": 2,
+    "113": 2,
+    "115": 1,
+    "117": 4,
+    "118": 1,
+    "123": 2,
+    "124": 2,
+    "125": 3,
+    "126": 1,
+    "129": 4,
+    "131": 1,
+    "132": 1,
+    "133": 1,
+    "134": 2,
+    "137": 1,
+    "138": 1,
+    "141": 1,
+    "142": 3,
+    "145": 1,
+    "146": 3,
+    "148": 1,
+    "149": 1,
+    "150": 4,
+    "151": 1,
+    "153": 1,
+    "154": 2,
+    "162": 1,
+    "165": 3,
+    "168": 1,
+    "170": 1,
+    "171": 1,
+    "172": 1,
+    "173": 2,
+    "174": 1,
+    "175": 1,
+    "176": 1,
+    "178": 2,
+    "182": 2,
+    "184": 1,
+    "188": 3,
+    "189": 1,
+    "190": 2,
+    "192": 1,
+    "194": 2,
+    "195": 2,
+    "197": 2,
+    "198": 1,
+    "200": 1,
+    "202": 1,
+    "203": 1,
+    "204": 1,
+    "206": 1,
+    "207": 2,
+    "208": 2,
+    "209": 1,
+    "210": 5,
+    "211": 1,
+    "213": 1,
+    "216": 2,
+    "217": 2,
+    "218": 2,
+    "219": 5,
+    "220": 3,
+    "221": 4,
+    "222": 15,
+    "224": 3,
+    "225": 2,
+    "226": 2,
+    "228": 2,
+    "230": 1,
+    "231": 1,
+    "232": 3,
+    "233": 1,
+    "234": 1,
+    "237": 2,
+    "238": 2,
+    "239": 2,
+    "240": 1,
+    "241": 2,
+    "242": 1,
+    "243": 3,
+    "244": 1,
+    "245": 1,
+    "246": 6,
+    "248": 1,
+    "249": 2,
+    "251": 1,
+    "252": 1,
+    "254": 2,
+    "255": 476,
+    "257": 2,
+    "258": 1,
+    "262": 2,
+    "266": 1,
+    "285": 1
+  },
+  "charsetDistribution": {
+    "lowercaseOnly": 3726129,
+    "uppercaseOnly": 229875,
+    "digitsOnly": 2346744,
+    "mixed": 159311,
+    "specialChars": 1017797,
+    "alphanumeric": 6864535
+  },
+  "topPasswords": [
+    {
+      "rank": 1,
+      "password": "123456"
+    },
+    {
+      "rank": 2,
+      "password": "12345"
+    },
+    {
+      "rank": 3,
+      "password": "123456789"
+    },
+    {
+      "rank": 4,
+      "password": "password"
+    },
+    {
+      "rank": 5,
+      "password": "iloveyou"
+    },
+    {
+      "rank": 6,
+      "password": "princess"
+    },
+    {
+      "rank": 7,
+      "password": "1234567"
+    },
+    {
+      "rank": 8,
+      "password": "rockyou"
+    },
+    {
+      "rank": 9,
+      "password": "12345678"
+    },
+    {
+      "rank": 10,
+      "password": "abc123"
+    },
+    {
+      "rank": 11,
+      "password": "nicole"
+    },
+    {
+      "rank": 12,
+      "password": "daniel"
+    },
+    {
+      "rank": 13,
+      "password": "babygirl"
+    },
+    {
+      "rank": 14,
+      "password": "monkey"
+    },
+    {
+      "rank": 15,
+      "password": "lovely"
+    },
+    {
+      "rank": 16,
+      "password": "jessica"
+    },
+    {
+      "rank": 17,
+      "password": "654321"
+    },
+    {
+      "rank": 18,
+      "password": "michael"
+    },
+    {
+      "rank": 19,
+      "password": "ashley"
+    },
+    {
+      "rank": 20,
+      "password": "qwerty"
+    },
+    {
+      "rank": 21,
+      "password": "111111"
+    },
+    {
+      "rank": 22,
+      "password": "iloveu"
+    },
+    {
+      "rank": 23,
+      "password": "000000"
+    },
+    {
+      "rank": 24,
+      "password": "michelle"
+    },
+    {
+      "rank": 25,
+      "password": "tigger"
+    },
+    {
+      "rank": 26,
+      "password": "sunshine"
+    },
+    {
+      "rank": 27,
+      "password": "chocolate"
+    },
+    {
+      "rank": 28,
+      "password": "password1"
+    },
+    {
+      "rank": 29,
+      "password": "soccer"
+    },
+    {
+      "rank": 30,
+      "password": "anthony"
+    },
+    {
+      "rank": 31,
+      "password": "friends"
+    },
+    {
+      "rank": 32,
+      "password": "butterfly"
+    },
+    {
+      "rank": 33,
+      "password": "purple"
+    },
+    {
+      "rank": 34,
+      "password": "angel"
+    },
+    {
+      "rank": 35,
+      "password": "jordan"
+    },
+    {
+      "rank": 36,
+      "password": "liverpool"
+    },
+    {
+      "rank": 37,
+      "password": "justin"
+    },
+    {
+      "rank": 38,
+      "password": "loveme"
+    },
+    {
+      "rank": 39,
+      "password": "fuckyou"
+    },
+    {
+      "rank": 40,
+      "password": "123123"
+    },
+    {
+      "rank": 41,
+      "password": "football"
+    },
+    {
+      "rank": 42,
+      "password": "secret"
+    },
+    {
+      "rank": 43,
+      "password": "andrea"
+    },
+    {
+      "rank": 44,
+      "password": "carlos"
+    },
+    {
+      "rank": 45,
+      "password": "jennifer"
+    },
+    {
+      "rank": 46,
+      "password": "joshua"
+    },
+    {
+      "rank": 47,
+      "password": "bubbles"
+    },
+    {
+      "rank": 48,
+      "password": "1234567890"
+    },
+    {
+      "rank": 49,
+      "password": "superman"
+    },
+    {
+      "rank": 50,
+      "password": "hannah"
+    },
+    {
+      "rank": 51,
+      "password": "amanda"
+    },
+    {
+      "rank": 52,
+      "password": "loveyou"
+    },
+    {
+      "rank": 53,
+      "password": "pretty"
+    },
+    {
+      "rank": 54,
+      "password": "basketball"
+    },
+    {
+      "rank": 55,
+      "password": "andrew"
+    },
+    {
+      "rank": 56,
+      "password": "angels"
+    },
+    {
+      "rank": 57,
+      "password": "tweety"
+    },
+    {
+      "rank": 58,
+      "password": "flower"
+    },
+    {
+      "rank": 59,
+      "password": "playboy"
+    },
+    {
+      "rank": 60,
+      "password": "hello"
+    },
+    {
+      "rank": 61,
+      "password": "elizabeth"
+    },
+    {
+      "rank": 62,
+      "password": "hottie"
+    },
+    {
+      "rank": 63,
+      "password": "tinkerbell"
+    },
+    {
+      "rank": 64,
+      "password": "charlie"
+    },
+    {
+      "rank": 65,
+      "password": "samantha"
+    },
+    {
+      "rank": 66,
+      "password": "barbie"
+    },
+    {
+      "rank": 67,
+      "password": "chelsea"
+    },
+    {
+      "rank": 68,
+      "password": "lovers"
+    },
+    {
+      "rank": 69,
+      "password": "teamo"
+    },
+    {
+      "rank": 70,
+      "password": "jasmine"
+    },
+    {
+      "rank": 71,
+      "password": "brandon"
+    },
+    {
+      "rank": 72,
+      "password": "666666"
+    },
+    {
+      "rank": 73,
+      "password": "shadow"
+    },
+    {
+      "rank": 74,
+      "password": "melissa"
+    },
+    {
+      "rank": 75,
+      "password": "eminem"
+    },
+    {
+      "rank": 76,
+      "password": "matthew"
+    },
+    {
+      "rank": 77,
+      "password": "robert"
+    },
+    {
+      "rank": 78,
+      "password": "danielle"
+    },
+    {
+      "rank": 79,
+      "password": "forever"
+    },
+    {
+      "rank": 80,
+      "password": "family"
+    },
+    {
+      "rank": 81,
+      "password": "jonathan"
+    },
+    {
+      "rank": 82,
+      "password": "987654321"
+    },
+    {
+      "rank": 83,
+      "password": "computer"
+    },
+    {
+      "rank": 84,
+      "password": "whatever"
+    },
+    {
+      "rank": 85,
+      "password": "dragon"
+    },
+    {
+      "rank": 86,
+      "password": "vanessa"
+    },
+    {
+      "rank": 87,
+      "password": "cookie"
+    },
+    {
+      "rank": 88,
+      "password": "naruto"
+    },
+    {
+      "rank": 89,
+      "password": "summer"
+    },
+    {
+      "rank": 90,
+      "password": "sweety"
+    },
+    {
+      "rank": 91,
+      "password": "spongebob"
+    },
+    {
+      "rank": 92,
+      "password": "joseph"
+    },
+    {
+      "rank": 93,
+      "password": "junior"
+    },
+    {
+      "rank": 94,
+      "password": "softball"
+    },
+    {
+      "rank": 95,
+      "password": "taylor"
+    },
+    {
+      "rank": 96,
+      "password": "yellow"
+    },
+    {
+      "rank": 97,
+      "password": "daniela"
+    },
+    {
+      "rank": 98,
+      "password": "lauren"
+    },
+    {
+      "rank": 99,
+      "password": "mickey"
+    },
+    {
+      "rank": 100,
+      "password": "princesa"
+    },
+    {
+      "rank": 101,
+      "password": "alexandra"
+    },
+    {
+      "rank": 102,
+      "password": "alexis"
+    },
+    {
+      "rank": 103,
+      "password": "jesus"
+    },
+    {
+      "rank": 104,
+      "password": "estrella"
+    },
+    {
+      "rank": 105,
+      "password": "miguel"
+    },
+    {
+      "rank": 106,
+      "password": "william"
+    },
+    {
+      "rank": 107,
+      "password": "thomas"
+    },
+    {
+      "rank": 108,
+      "password": "beautiful"
+    },
+    {
+      "rank": 109,
+      "password": "mylove"
+    },
+    {
+      "rank": 110,
+      "password": "angela"
+    },
+    {
+      "rank": 111,
+      "password": "poohbear"
+    },
+    {
+      "rank": 112,
+      "password": "patrick"
+    },
+    {
+      "rank": 113,
+      "password": "iloveme"
+    },
+    {
+      "rank": 114,
+      "password": "sakura"
+    },
+    {
+      "rank": 115,
+      "password": "adrian"
+    },
+    {
+      "rank": 116,
+      "password": "alexander"
+    },
+    {
+      "rank": 117,
+      "password": "destiny"
+    },
+    {
+      "rank": 118,
+      "password": "christian"
+    },
+    {
+      "rank": 119,
+      "password": "121212"
+    },
+    {
+      "rank": 120,
+      "password": "sayang"
+    },
+    {
+      "rank": 121,
+      "password": "america"
+    },
+    {
+      "rank": 122,
+      "password": "dancer"
+    },
+    {
+      "rank": 123,
+      "password": "monica"
+    },
+    {
+      "rank": 124,
+      "password": "richard"
+    },
+    {
+      "rank": 125,
+      "password": "112233"
+    },
+    {
+      "rank": 126,
+      "password": "princess1"
+    },
+    {
+      "rank": 127,
+      "password": "555555"
+    },
+    {
+      "rank": 128,
+      "password": "diamond"
+    },
+    {
+      "rank": 129,
+      "password": "carolina"
+    },
+    {
+      "rank": 130,
+      "password": "steven"
+    },
+    {
+      "rank": 131,
+      "password": "rangers"
+    },
+    {
+      "rank": 132,
+      "password": "louise"
+    },
+    {
+      "rank": 133,
+      "password": "orange"
+    },
+    {
+      "rank": 134,
+      "password": "789456"
+    },
+    {
+      "rank": 135,
+      "password": "999999"
+    },
+    {
+      "rank": 136,
+      "password": "shorty"
+    },
+    {
+      "rank": 137,
+      "password": "11111"
+    },
+    {
+      "rank": 138,
+      "password": "nathan"
+    },
+    {
+      "rank": 139,
+      "password": "snoopy"
+    },
+    {
+      "rank": 140,
+      "password": "gabriel"
+    },
+    {
+      "rank": 141,
+      "password": "hunter"
+    },
+    {
+      "rank": 142,
+      "password": "cherry"
+    },
+    {
+      "rank": 143,
+      "password": "killer"
+    },
+    {
+      "rank": 144,
+      "password": "sandra"
+    },
+    {
+      "rank": 145,
+      "password": "alejandro"
+    },
+    {
+      "rank": 146,
+      "password": "buster"
+    },
+    {
+      "rank": 147,
+      "password": "george"
+    },
+    {
+      "rank": 148,
+      "password": "brittany"
+    },
+    {
+      "rank": 149,
+      "password": "alejandra"
+    },
+    {
+      "rank": 150,
+      "password": "patricia"
+    },
+    {
+      "rank": 151,
+      "password": "rachel"
+    },
+    {
+      "rank": 152,
+      "password": "tequiero"
+    },
+    {
+      "rank": 153,
+      "password": "7777777"
+    },
+    {
+      "rank": 154,
+      "password": "cheese"
+    },
+    {
+      "rank": 155,
+      "password": "159753"
+    },
+    {
+      "rank": 156,
+      "password": "arsenal"
+    },
+    {
+      "rank": 157,
+      "password": "dolphin"
+    },
+    {
+      "rank": 158,
+      "password": "antonio"
+    },
+    {
+      "rank": 159,
+      "password": "heather"
+    },
+    {
+      "rank": 160,
+      "password": "david"
+    },
+    {
+      "rank": 161,
+      "password": "ginger"
+    },
+    {
+      "rank": 162,
+      "password": "stephanie"
+    },
+    {
+      "rank": 163,
+      "password": "peanut"
+    },
+    {
+      "rank": 164,
+      "password": "blink182"
+    },
+    {
+      "rank": 165,
+      "password": "sweetie"
+    },
+    {
+      "rank": 166,
+      "password": "222222"
+    },
+    {
+      "rank": 167,
+      "password": "beauty"
+    },
+    {
+      "rank": 168,
+      "password": "987654"
+    },
+    {
+      "rank": 169,
+      "password": "victoria"
+    },
+    {
+      "rank": 170,
+      "password": "honey"
+    },
+    {
+      "rank": 171,
+      "password": "00000"
+    },
+    {
+      "rank": 172,
+      "password": "fernando"
+    },
+    {
+      "rank": 173,
+      "password": "pokemon"
+    },
+    {
+      "rank": 174,
+      "password": "maggie"
+    },
+    {
+      "rank": 175,
+      "password": "corazon"
+    },
+    {
+      "rank": 176,
+      "password": "chicken"
+    },
+    {
+      "rank": 177,
+      "password": "pepper"
+    },
+    {
+      "rank": 178,
+      "password": "cristina"
+    },
+    {
+      "rank": 179,
+      "password": "rainbow"
+    },
+    {
+      "rank": 180,
+      "password": "kisses"
+    },
+    {
+      "rank": 181,
+      "password": "manuel"
+    },
+    {
+      "rank": 182,
+      "password": "myspace"
+    },
+    {
+      "rank": 183,
+      "password": "rebelde"
+    },
+    {
+      "rank": 184,
+      "password": "angel1"
+    },
+    {
+      "rank": 185,
+      "password": "ricardo"
+    },
+    {
+      "rank": 186,
+      "password": "babygurl"
+    },
+    {
+      "rank": 187,
+      "password": "heaven"
+    },
+    {
+      "rank": 188,
+      "password": "55555"
+    },
+    {
+      "rank": 189,
+      "password": "baseball"
+    },
+    {
+      "rank": 190,
+      "password": "martin"
+    },
+    {
+      "rank": 191,
+      "password": "greenday"
+    },
+    {
+      "rank": 192,
+      "password": "november"
+    },
+    {
+      "rank": 193,
+      "password": "alyssa"
+    },
+    {
+      "rank": 194,
+      "password": "madison"
+    },
+    {
+      "rank": 195,
+      "password": "mother"
+    },
+    {
+      "rank": 196,
+      "password": "123321"
+    },
+    {
+      "rank": 197,
+      "password": "123abc"
+    },
+    {
+      "rank": 198,
+      "password": "mahalkita"
+    },
+    {
+      "rank": 199,
+      "password": "batman"
+    },
+    {
+      "rank": 200,
+      "password": "september"
+    }
+  ],
+  "averageLength": 8.75,
+  "longestEntry": "<div align=\\\\\\\\\\\\'center\\\\\\\\\\\\' style=\\\\\\\\\\\\'font:bold 11px Verdana; width:310px\\\\\\\\\\\\'><a style=\\\\\\\\\\\\'background-color:#eeeeee;display:block;width:310px;border:solid 2px black; padding:5px\\\\\\\\\\\\' href=\\\\\\\\\\\\'http://www.musik-live.net\\\\\\\\\\\\' target=\\\\\\\\\\\\'_blank\\\\\\\\\\\\'>Playing/Tangga",
+  "shortestEntry": ""
+}

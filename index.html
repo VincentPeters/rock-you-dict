@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>RockYou Dictionary Explorer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="site-title">RockYou Dictionary Explorer</h1>
+        <p class="site-subtitle">
+          Educational Password Analysis Tool
+        </p>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <div class="container">
+        <button class="tab-btn active" data-tab="stats">
+          Overview &amp; Stats
+        </button>
+        <button class="tab-btn" data-tab="search">Search</button>
+        <button class="tab-btn" data-tab="browse">Browse</button>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- STATS TAB -->
+      <section id="tab-stats" class="tab-panel active">
+        <div class="hero">
+          <div class="hero-number" id="hero-number">14.3M</div>
+          <div class="hero-label">Passwords</div>
+          <p class="hero-desc">
+            From the 2009 RockYou data breach — the most widely used
+            password wordlist in security research and penetration
+            testing.
+          </p>
+        </div>
+
+        <div id="stats-loading" class="loading-state">
+          <div class="spinner"></div>
+          <span>Loading statistics…</span>
+        </div>
+
+        <div id="stats-content" class="hidden">
+          <div class="stat-cards" id="stat-cards">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-total">—</div>
+              <div class="stat-label">Total Entries</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-unique">—</div>
+              <div class="stat-label">Unique Passwords</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-avg-len">—</div>
+              <div class="stat-label">Average Length</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-longest">—</div>
+              <div class="stat-label">Longest Password</div>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <h2 class="section-title">
+              Password Length Distribution
+            </h2>
+            <div class="bar-chart" id="length-chart"></div>
+          </div>
+
+          <div class="chart-section">
+            <h2 class="section-title">Character Class Breakdown</h2>
+            <div class="bar-chart" id="charset-chart"></div>
+          </div>
+
+          <div class="top-passwords-section">
+            <h2 class="section-title">
+              Top 50 Most Common Passwords
+            </h2>
+            <div class="table-wrapper">
+              <table class="password-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Password</th>
+                  </tr>
+                </thead>
+                <tbody id="top-passwords-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="edu-note">
+            <h3>Why This Matters</h3>
+            <p>
+              Password dictionaries like RockYou are used in
+              dictionary attacks — a technique where an attacker tries
+              known common passwords against a target system.
+              Understanding what passwords people commonly choose
+              helps security researchers design better password
+              policies, train detection systems, and educate users
+              about password hygiene. If your password appears in this
+              list, it should be considered compromised.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH TAB -->
+      <section id="tab-search" class="tab-panel hidden">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search passwords…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="search-btn" class="btn btn-primary">
+            Search
+          </button>
+          <button id="stop-btn" class="btn btn-danger hidden">
+            Stop
+          </button>
+        </div>
+
+        <div class="search-options">
+          <span class="option-label">Match type:</span>
+          <label class="radio-label"
+            ><input
+              type="radio"
+              name="match-type"
+              value="contains"
+              checked
+            />
+            Contains</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="match-type" value="starts" />
+            Starts with</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="match-type" value="exact" />
+            Exact match</label
+          >
+          <label class="checkbox-label">
+            <input type="checkbox" id="case-sensitive" />
+            Case-sensitive
+          </label>
+        </div>
+
+        <div id="search-status" class="search-status hidden"></div>
+
+        <div id="search-results-wrapper" class="hidden">
+          <div class="table-wrapper">
+            <table class="password-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Password</th>
+                </tr>
+              </thead>
+              <tbody id="search-results-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BROWSE TAB -->
+      <section id="tab-browse" class="tab-panel hidden">
+        <div class="browse-controls">
+          <div class="page-nav">
+            <button
+              id="browse-first"
+              class="btn btn-secondary"
+              title="First page"
+            >
+              &#171; First
+            </button>
+            <button
+              id="browse-prev"
+              class="btn btn-secondary"
+              title="Previous page"
+            >
+              &#8249; Prev
+            </button>
+            <span class="page-display">
+              Page
+              <input
+                type="number"
+                id="page-input"
+                class="page-num-input"
+                min="1"
+                value="1"
+              />
+              of <span id="total-pages">—</span>
+            </span>
+            <button
+              id="browse-next"
+              class="btn btn-secondary"
+              title="Next page"
+            >
+              Next &#8250;
+            </button>
+            <button
+              id="browse-last"
+              class="btn btn-secondary"
+              title="Last page"
+            >
+              Last &#187;
+            </button>
+          </div>
+          <div class="jump-to">
+            <label
+              >Jump to rank:
+              <input
+                type="number"
+                id="jump-rank"
+                class="jump-input"
+                min="1"
+                placeholder="e.g. 1000"
+            /></label>
+            <button id="jump-btn" class="btn btn-secondary">
+              Go
+            </button>
+          </div>
+        </div>
+
+        <div id="browse-loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <span>Loading…</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="password-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Password</th>
+              </tr>
+            </thead>
+            <tbody id="browse-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          The RockYou dataset contains passwords from a 2009 data
+          breach affecting over 32 million accounts. Used for security
+          research and education. Handle responsibly.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
