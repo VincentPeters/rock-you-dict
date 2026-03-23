@@ -32,7 +32,7 @@
   let searchWorker = null;
   let isSearching = false;
   const chunkCache = new Map();
-  const ROWS_PER_PAGE = 100;
+  const ROWS_PER_PAGE = 5000;
   let currentPage = 1;
   let totalPages = 1;
 
