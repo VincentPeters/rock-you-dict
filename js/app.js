@@ -5,6 +5,27 @@
 (function () {
   'use strict';
 
+  // ── Theme ─────────────────────────────────────────────────
+  (function initTheme() {
+    var toggle = document.getElementById('theme-toggle');
+    var saved = localStorage.getItem('ry-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var current = saved || (prefersDark ? 'dark' : 'light');
+
+    function apply(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'light' ? 'DARK' : 'LIGHT';
+    }
+
+    apply(current);
+
+    toggle.addEventListener('click', function () {
+      current = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem('ry-theme', current);
+      apply(current);
+    });
+  })();
+
   // ── State ──────────────────────────────────────────────────
   let manifest = null;
   let stats = null;
@@ -60,20 +81,56 @@
     return div.innerHTML;
   }
 
+  function animateCount(el, target, duration) {
+    var start = 0;
+    var startTime = null;
+    var formatted = formatNum(target);
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      // ease-out quart
+      var ease = 1 - Math.pow(1 - progress, 4);
+      var current = Math.floor(ease * target);
+      el.textContent = formatNum(current);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = formatted;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
   // ── Tabs ───────────────────────────────────────────────────
+  function switchTab(target) {
+    tabBtns.forEach(function (b) { b.classList.remove('active'); });
+    tabPanels.forEach(function (p) { p.classList.add('hidden'); });
+    var btn = document.querySelector('.tab-btn[data-tab="' + target + '"]');
+    if (btn) btn.classList.add('active');
+    var panel = $('#tab-' + target);
+    if (panel) panel.classList.remove('hidden');
+
+    if (target === 'browse' && browseBody.children.length === 0) {
+      goToPage(1);
+    }
+  }
+
   tabBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      const target = btn.dataset.tab;
-      tabBtns.forEach(function (b) { b.classList.remove('active'); });
-      tabPanels.forEach(function (p) { p.classList.add('hidden'); });
-      btn.classList.add('active');
-      $('#tab-' + target).classList.remove('hidden');
-
-      if (target === 'browse' && browseBody.children.length === 0) {
-        goToPage(1);
-      }
+      var target = btn.dataset.tab;
+      history.pushState(null, '', '#' + target);
+      switchTab(target);
     });
   });
+
+  window.addEventListener('hashchange', function () {
+    var tab = location.hash.replace('#', '') || 'stats';
+    switchTab(tab);
+  });
+
+  // Activate tab from URL hash on load
+  var initialTab = location.hash.replace('#', '') || 'stats';
+  if (initialTab !== 'stats') switchTab(initialTab);
 
   // ── Load manifest & stats ─────────────────────────────────
   async function init() {
@@ -102,7 +159,7 @@
     $('#stat-unique').textContent = stats.uniqueCount.toLocaleString();
     $('#stat-avg-len').textContent = stats.averageLength.toFixed(1);
     $('#stat-longest').textContent = stats.longestEntry.length + ' chars';
-    $('#hero-number').textContent = formatNum(stats.totalEntries);
+    animateCount($('#hero-number'), stats.totalEntries, 2000);
 
     renderLengthChart();
     renderCharsetChart();
@@ -162,16 +219,19 @@
   }
 
   function renderTopPasswords() {
-    var body = $('#top-passwords-body');
-    body.innerHTML = '';
+    var grid = $('#top-passwords-grid');
+    grid.innerHTML = '';
     var top = stats.topPasswords.slice(0, 50);
+    var fragment = document.createDocumentFragment();
     top.forEach(function (entry) {
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td class="rank-num">' + entry.rank + '</td>' +
-        '<td class="password-text">' + escapeHtml(entry.password) + '</td>';
-      body.appendChild(tr);
+      var div = document.createElement('div');
+      div.className = 'top-grid-item';
+      div.innerHTML =
+        '<span class="top-grid-rank">' + entry.rank + '</span>' +
+        '<span class="top-grid-pw">' + escapeHtml(entry.password) + '</span>';
+      fragment.appendChild(div);
     });
+    grid.appendChild(fragment);
   }
 
   // ── Search ─────────────────────────────────────────────────
@@ -275,11 +335,25 @@
     pageInput.value = page;
     updateBrowseButtons();
 
+    // Update range indicator
+    var rangeEl = $('#browse-range');
+    var startRank = (page - 1) * ROWS_PER_PAGE;
+    var endRank = Math.min(startRank + ROWS_PER_PAGE, manifest.totalLines);
+    rangeEl.innerHTML =
+      '<span>Ranks ' + (startRank + 1).toLocaleString() + ' – ' + endRank.toLocaleString() + '</span>' +
+      '<span class="browse-range-pos">' + Math.round((endRank / manifest.totalLines) * 100) + '% through dataset</span>';
+
+    // Update progress bar
+    var progressEl = $('#browse-progress');
+    if (progressEl) progressEl.style.width = ((page / totalPages) * 100).toFixed(2) + '%';
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+
     browseLoading.classList.remove('hidden');
     browseBody.innerHTML = '';
 
-    var startRank = (page - 1) * ROWS_PER_PAGE; // 0-indexed
-    var endRank = Math.min(startRank + ROWS_PER_PAGE, manifest.totalLines);
+    var chunkSize = manifest.chunkSize;
     var chunkSize = manifest.chunkSize;
 
     // Determine which chunks we need
@@ -302,15 +376,16 @@
 
       var fragment = document.createDocumentFragment();
       filtered.forEach(function (entry) {
-        var tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td class="rank-num">' + entry.rank.toLocaleString() + '</td>' +
-          '<td class="password-text">' + escapeHtml(entry.password) + '</td>';
-        fragment.appendChild(tr);
+        var div = document.createElement('div');
+        div.className = 'browse-item';
+        div.innerHTML =
+          '<span class="browse-rank">' + entry.rank.toLocaleString() + '</span>' +
+          '<span class="browse-pw">' + escapeHtml(entry.password) + '</span>';
+        fragment.appendChild(div);
       });
       browseBody.appendChild(fragment);
     } catch (err) {
-      browseBody.innerHTML = '<tr><td colspan="2" style="color:var(--danger);padding:1rem">Error loading data: ' + escapeHtml(err.message) + '</td></tr>';
+      browseBody.innerHTML = '<div class="browse-item" style="color:var(--accent);grid-column:1/-1;padding:1rem">Error: ' + escapeHtml(err.message) + '</div>';
     }
 
     browseLoading.classList.add('hidden');
@@ -350,6 +425,29 @@
 
   jumpRank.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') jumpBtn.click();
+  });
+
+  // Keyboard navigation for browse
+  document.addEventListener('keydown', function (e) {
+    // Only when browse tab is active and no input is focused
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+    var browsePanel = $('#tab-browse');
+    if (browsePanel.classList.contains('hidden')) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      goToPage(currentPage + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      goToPage(currentPage - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToPage(1);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToPage(totalPages);
+    }
   });
 
   // ── Init ───────────────────────────────────────────────────

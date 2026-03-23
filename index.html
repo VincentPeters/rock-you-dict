@@ -8,6 +8,7 @@
     />
     <meta name="color-scheme" content="light dark" />
     <title>RockYou Dictionary Explorer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23c42b2b'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="preconnect"
@@ -22,11 +23,14 @@
   </head>
   <body>
     <header class="site-header">
-      <div class="container">
-        <h1 class="site-title">RockYou Dictionary Explorer</h1>
-        <p class="site-subtitle">
-          Educational Password Analysis Tool
-        </p>
+      <div class="container header-row">
+        <div>
+          <h1 class="site-title">RockYou Dictionary Explorer</h1>
+          <p class="site-subtitle">
+            Educational Password Analysis Tool
+          </p>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme">DARK</button>
       </div>
     </header>
 
@@ -94,17 +98,7 @@
             <h2 class="section-title">
               Top 50 Most Common Passwords
             </h2>
-            <div class="table-wrapper">
-              <table class="password-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Password</th>
-                  </tr>
-                </thead>
-                <tbody id="top-passwords-body"></tbody>
-              </table>
-            </div>
+            <div class="top-grid" id="top-passwords-grid"></div>
           </div>
 
           <div class="edu-note">
@@ -186,79 +180,64 @@
 
       <!-- BROWSE TAB -->
       <section id="tab-browse" class="tab-panel hidden">
-        <div class="browse-controls">
-          <div class="page-nav">
-            <button
-              id="browse-first"
-              class="btn btn-secondary"
-              title="First page"
-            >
-              &#171; First
-            </button>
-            <button
-              id="browse-prev"
-              class="btn btn-secondary"
-              title="Previous page"
-            >
-              &#8249; Prev
-            </button>
-            <span class="page-display">
-              Page
-              <input
-                type="number"
-                id="page-input"
-                class="page-num-input"
-                min="1"
-                value="1"
-              />
-              of <span id="total-pages">—</span>
-            </span>
-            <button
-              id="browse-next"
-              class="btn btn-secondary"
-              title="Next page"
-            >
-              Next &#8250;
-            </button>
-            <button
-              id="browse-last"
-              class="btn btn-secondary"
-              title="Last page"
-            >
-              Last &#187;
-            </button>
-          </div>
-          <div class="jump-to">
-            <label
-              >Jump to rank:
-              <input
-                type="number"
-                id="jump-rank"
-                class="jump-input"
-                min="1"
-                placeholder="e.g. 1000"
-            /></label>
-            <button id="jump-btn" class="btn btn-secondary">
-              Go
-            </button>
-          </div>
-        </div>
-
         <div id="browse-loading" class="loading-state hidden">
           <div class="spinner"></div>
           <span>Loading…</span>
         </div>
 
-        <div class="table-wrapper">
-          <table class="password-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Password</th>
-              </tr>
-            </thead>
-            <tbody id="browse-body"></tbody>
-          </table>
+        <div class="browse-data">
+          <div class="browse-range" id="browse-range"></div>
+          <div class="browse-grid" id="browse-body"></div>
+        </div>
+
+        <div class="browse-bar" id="browse-bar">
+          <div class="browse-progress" id="browse-progress"></div>
+          <div class="browse-bar-inner">
+            <div class="page-nav">
+              <button
+                id="browse-first"
+                class="btn btn-secondary"
+                title="First page"
+              >&#171;</button>
+              <button
+                id="browse-prev"
+                class="btn btn-secondary"
+                title="Previous page"
+              >&#8249;</button>
+              <span class="page-display">
+                <input
+                  type="number"
+                  id="page-input"
+                  class="page-num-input"
+                  min="1"
+                  value="1"
+                />
+                / <span id="total-pages">—</span>
+              </span>
+              <button
+                id="browse-next"
+                class="btn btn-secondary"
+                title="Next page"
+              >&#8250;</button>
+              <button
+                id="browse-last"
+                class="btn btn-secondary"
+                title="Last page"
+              >&#187;</button>
+            </div>
+            <div class="jump-to">
+              <input
+                type="number"
+                id="jump-rank"
+                class="jump-input"
+                min="1"
+                placeholder="Rank #"
+              />
+              <button id="jump-btn" class="btn btn-secondary">
+                Go
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
