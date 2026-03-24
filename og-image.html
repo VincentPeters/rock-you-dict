@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OG Image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a18; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  .card {
+    width: 1200px;
+    height: 630px;
+    background: #eae7e2;
+    color: #0c0c0c;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Harsh red top stripe */
+  .stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: #c42b2b;
+  }
+
+  /* Ghost number watermark */
+  .ghost {
+    position: absolute;
+    top: -20px;
+    right: -10px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 200px;
+    color: rgba(196, 43, 43, 0.06);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 60px 44px;
+  }
+
+  /* Top */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 72px;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+
+  .count-box {
+    text-align: right;
+  }
+
+  .count-value {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 52px;
+    color: #c42b2b;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .count-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(12, 12, 12, 0.5);
+    margin-top: 6px;
+  }
+
+  /* Middle: password strip */
+  .breach-strip {
+    border-top: 3px solid #0c0c0c;
+    border-bottom: 3px solid #0c0c0c;
+    padding: 16px 0;
+  }
+
+  .breach-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(12, 12, 12, 0.4);
+    margin-bottom: 10px;
+  }
+
+  .pw-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .pw-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0c0c0c;
+    white-space: nowrap;
+  }
+
+  .pw-rank {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(12, 12, 12, 0.3);
+    vertical-align: super;
+    margin-right: 1px;
+  }
+
+  /* Bottom */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    color: rgba(12, 12, 12, 0.55);
+    line-height: 1.5;
+  }
+
+  .features {
+    display: flex;
+    gap: 3px;
+  }
+
+  .feature {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    border: 2px solid #0c0c0c;
+    color: #0c0c0c;
+  }
+
+  .feature.accent {
+    background: #c42b2b;
+    border-color: #c42b2b;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="stripe"></div>
+  <div class="ghost">14.3M</div>
+
+  <div class="content">
+    <div class="header">
+      <div class="title">RockYou<br/>Explorer</div>
+      <div class="count-box">
+        <div class="count-value">14,344,391</div>
+        <div class="count-label">Exposed Passwords</div>
+      </div>
+    </div>
+
+    <div class="breach-strip">
+      <div class="breach-label">Top Passwords &mdash; RockYou Breach, 2009</div>
+      <div class="pw-row">
+        <span class="pw-item"><span class="pw-rank">#1</span>123456</span>
+        <span class="pw-item"><span class="pw-rank">#2</span>12345</span>
+        <span class="pw-item"><span class="pw-rank">#3</span>123456789</span>
+        <span class="pw-item"><span class="pw-rank">#4</span>password</span>
+        <span class="pw-item"><span class="pw-rank">#5</span>iloveyou</span>
+        <span class="pw-item"><span class="pw-rank">#6</span>princess</span>
+        <span class="pw-item"><span class="pw-rank">#7</span>1234567</span>
+        <span class="pw-item"><span class="pw-rank">#8</span>rockyou</span>
+        <span class="pw-item"><span class="pw-rank">#9</span>12345678</span>
+        <span class="pw-item"><span class="pw-rank">#10</span>abc123</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="tagline">Search, browse &amp; test your<br/>password against 14.3M entries</div>
+      <div class="features">
+        <div class="feature">Search</div>
+        <div class="feature">Browse</div>
+        <div class="feature">Stats</div>
+        <div class="feature accent">Strength Test</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
