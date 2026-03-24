@@ -929,7 +929,7 @@ body {
 }
 
 #strength-results .stat-cards {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .stat-desc {
@@ -1125,5 +1125,5 @@ body {
   .top-grid { grid-template-rows: repeat(25, auto); }
   .strength-input-row { flex-direction: column; }
   .strength-input-row .btn { margin-left: 0; margin-top: -2px; }
-  #strength-results .stat-cards { grid-template-columns: 1fr; }
+  #strength-results .stat-cards { grid-template-columns: repeat(2, 1fr); }
 }

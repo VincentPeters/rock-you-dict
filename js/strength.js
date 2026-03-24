@@ -15,9 +15,10 @@
   var meterSegments = RY.$$('.strength-meter-segment');
   var scoreLabel = $('#strength-score-label');
   var resultsPanel = $('#strength-results');
-  var crackOnline = $('#crack-online');
-  var crackSlowHash = $('#crack-slow-hash');
-  var crackFastHash = $('#crack-fast-hash');
+  var crackThrottled = $('#crack-throttled');
+  var crackUnthrottled = $('#crack-unthrottled');
+  var crackBcrypt = $('#crack-bcrypt');
+  var crackMd5 = $('#crack-md5');
   var feedbackEl = $('#strength-feedback');
   var charAnalysis = $('#char-analysis');
   var rockyouStatus = $('#rockyou-status');
@@ -62,9 +63,10 @@
 
     // Crack times
     var ct = result.crack_times_display;
-    crackOnline.textContent = ct.online_throttling_100_per_hour;
-    crackSlowHash.textContent = ct.offline_slow_hashing_1e4_per_second;
-    crackFastHash.textContent = ct.offline_fast_hashing_1e10_per_second;
+    crackThrottled.textContent = ct.online_throttling_100_per_hour;
+    crackUnthrottled.textContent = ct.online_no_throttling_10_per_second;
+    crackBcrypt.textContent = ct.offline_slow_hashing_1e4_per_second;
+    crackMd5.textContent = ct.offline_fast_hashing_1e10_per_second;
 
     // Feedback
     var fb = result.feedback;

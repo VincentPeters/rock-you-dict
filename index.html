@@ -275,18 +275,23 @@
             <h3 class="section-title">Crack Time Estimates</h3>
             <div class="stat-cards crack-time-cards">
               <div class="stat-card">
-                <div class="stat-value" id="crack-online">—</div>
-                <div class="stat-label">Online Attack</div>
-                <div class="stat-desc">Website login with rate limiting — attacker gets ~100 guesses/hour before being blocked</div>
+                <div class="stat-value" id="crack-throttled">—</div>
+                <div class="stat-label">Brute Force (Rate Limited)</div>
+                <div class="stat-desc">Login form with lockout/captcha — ~100 guesses/hour before being blocked</div>
               </div>
               <div class="stat-card">
-                <div class="stat-value" id="crack-slow-hash">—</div>
-                <div class="stat-label">Stolen Database (bcrypt)</div>
-                <div class="stat-desc">Cracking a leaked database that used strong hashing — ~10K guesses/second per GPU</div>
+                <div class="stat-value" id="crack-unthrottled">—</div>
+                <div class="stat-label">Brute Force (Unlimited)</div>
+                <div class="stat-desc">No rate limiting — ~10 guesses/second against an exposed service</div>
               </div>
               <div class="stat-card">
-                <div class="stat-value" id="crack-fast-hash">—</div>
-                <div class="stat-label">Stolen Database (MD5/SHA1)</div>
+                <div class="stat-value" id="crack-bcrypt">—</div>
+                <div class="stat-label">Dehashed (bcrypt)</div>
+                <div class="stat-desc">Cracking a leaked database with strong hashing — ~10K guesses/second per GPU</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="crack-md5">—</div>
+                <div class="stat-label">Dehashed (MD5/SHA1)</div>
                 <div class="stat-desc">Cracking a leaked database with weak hashing — ~10 billion guesses/second per GPU</div>
               </div>
             </div>
