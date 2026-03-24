@@ -7,16 +7,16 @@
       content="width=device-width, initial-scale=1.0"
     />
     <meta name="color-scheme" content="light dark" />
-    <title>RockYou Explorer — Password Analysis &amp; Strength Testing Tool</title>
-    <meta name="description" content="Explore the 14.3 million passwords from the 2009 RockYou data breach. Search, browse, analyze password patterns, and test password strength with real-time crack time estimates. Educational security research tool." />
-    <meta name="keywords" content="RockYou, password analysis, password strength, data breach, security research, penetration testing, password dictionary, zxcvbn, password cracking, cybersecurity education" />
+    <title>RockYou Explorer — Search &amp; Analyze 14.3M Leaked Passwords | Free Tool</title>
+    <meta name="description" content="Search, browse, and analyze all 14.3 million passwords from the 2009 RockYou data breach. See the most common passwords, test your password strength with real-time crack time estimates, and explore password patterns. Free educational cybersecurity tool." />
+    <meta name="keywords" content="RockYou, rockyou.txt, password list, password analysis, password strength tester, data breach passwords, most common passwords, security research, penetration testing, password dictionary, zxcvbn, password cracking, cybersecurity education, dictionary attack, leaked passwords, password checker, weak passwords" />
     <meta name="author" content="Studio Vinnie" />
     <link rel="canonical" href="https://vincentpeters.github.io/rock-you-dict/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="RockYou Explorer — 14.3M Password Analysis Tool" />
-    <meta property="og:description" content="Search, browse, and analyze 14.3 million passwords from the RockYou breach. Test your password strength with real-time crack time estimates." />
+    <meta property="og:title" content="RockYou Explorer — Search & Analyze 14.3M Leaked Passwords" />
+    <meta property="og:description" content="Search, browse, and analyze all 14.3 million passwords from the 2009 RockYou data breach. Test your password strength with real-time crack time estimates. Free cybersecurity tool." />
     <meta property="og:url" content="https://vincentpeters.github.io/rock-you-dict/" />
     <meta property="og:site_name" content="RockYou Explorer" />
     <meta property="og:locale" content="en_US" />
@@ -27,15 +27,15 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://vincentpeters.github.io/rock-you-dict/og-image.png" />
-    <meta name="twitter:title" content="RockYou Explorer — 14.3M Password Analysis Tool" />
-    <meta name="twitter:description" content="Search, browse, and analyze 14.3 million passwords from the RockYou breach. Test your password strength with real-time crack time estimates." />
+    <meta name="twitter:title" content="RockYou Explorer — Search & Analyze 14.3M Leaked Passwords" />
+    <meta name="twitter:description" content="Search, browse, and analyze all 14.3 million passwords from the 2009 RockYou data breach. Test your password strength with real-time crack time estimates. Free cybersecurity tool." />
 
     <!-- Additional SEO -->
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#c42b2b" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23c42b2b'/></svg>" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data: WebApplication -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -46,11 +46,86 @@
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Web",
       "offers": { "@type": "Offer", "price": "0" },
+      "featureList": ["Password search across 14.3M entries", "Browse passwords by rank", "Password length and character distribution statistics", "Password strength testing with zxcvbn", "Real-time crack time estimates for 4 attack scenarios", "RockYou dataset lookup"],
       "author": {
         "@type": "Organization",
         "name": "Studio Vinnie",
         "url": "https://vinnie.studio"
       }
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage (enables rich snippets in Google) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the RockYou data breach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The RockYou data breach occurred in December 2009 when hackers exploited a SQL injection vulnerability in the RockYou social application platform. The breach exposed approximately 32 million user accounts, with 14.3 million unique plaintext passwords leaked. The passwords were stored unencrypted, making them immediately usable. The resulting password list (rockyou.txt) became the most widely used wordlist in security research and penetration testing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is rockyou.txt and why is it important?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "rockyou.txt is a password wordlist containing 14.3 million real passwords from the 2009 RockYou breach. It is included by default in Kali Linux and is the most commonly used wordlist for dictionary attacks, penetration testing, and security research. It reveals real-world password patterns that help security professionals design better password policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the most common passwords in the RockYou list?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common passwords in the RockYou dataset include '123456', '12345', '123456789', 'password', 'iloveyou', 'princess', '1234567', 'rockyou', '12345678', and 'abc123'. These simple, predictable passwords made up a significant portion of all accounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a dictionary attack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A dictionary attack is a method of breaking into a password-protected system by systematically trying every word in a pre-compiled list of likely passwords (a dictionary or wordlist). Unlike brute force attacks that try every possible combination, dictionary attacks focus on passwords people actually use, making them much faster. The RockYou wordlist is one of the most popular dictionaries used for this purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I check if my password is strong enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a password strength estimator like zxcvbn (used by RockYou Explorer) which measures real crack time instead of just checking for character complexity rules. A strong password should take centuries to crack even with fast hashing algorithms. Avoid passwords that appear in known breach lists like rockyou.txt, avoid common patterns like keyboard sequences or dates, and use a passphrase of 4+ random words."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is zxcvbn and how does it measure password strength?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "zxcvbn is an open-source password strength estimator developed by Dropbox and recommended by OWASP. Unlike simple rule-based checkers that just require uppercase + numbers + symbols, zxcvbn detects real attack patterns: dictionary words, keyboard sequences (qwerty, zxcvbn), dates, repeated characters, and l33t substitutions. It estimates actual crack time across different attack scenarios."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: Dataset -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "RockYou Password Dataset",
+      "description": "14.3 million unique passwords from the 2009 RockYou data breach, widely used in cybersecurity research, penetration testing, and password policy analysis.",
+      "url": "https://vincentpeters.github.io/rock-you-dict/",
+      "keywords": ["passwords", "data breach", "rockyou", "cybersecurity", "penetration testing", "wordlist"],
+      "variableMeasured": ["password text", "password rank", "password length", "character class"],
+      "measurementTechnique": "Extracted from breached database records",
+      "temporalCoverage": "2009",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/"
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,8 +153,8 @@
       </div>
     </header>
 
-    <nav class="tab-nav">
-      <div class="container">
+    <nav class="tab-nav" aria-label="Main navigation">
+      <div class="container" role="tablist">
         <button class="tab-btn active" data-tab="stats">
           Overview &amp; Stats
         </button>
@@ -89,9 +164,9 @@
       </div>
     </nav>
 
-    <main class="container main-content">
+    <main class="container main-content" id="main-content">
       <!-- STATS TAB -->
-      <section id="tab-stats" class="tab-panel active">
+      <section id="tab-stats" class="tab-panel active" role="tabpanel" aria-label="Overview and Statistics">
         <div class="hero">
           <div class="hero-number" id="hero-number">14.3M</div>
           <div class="hero-label">Passwords</div>
@@ -159,11 +234,91 @@
               list, it should be considered compromised.
             </p>
           </div>
+
+          <div class="faq-section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <details class="faq-item">
+              <summary>What is the RockYou data breach?</summary>
+              <p>
+                The RockYou data breach occurred in December 2009 when hackers exploited
+                a SQL injection vulnerability in the RockYou social application platform.
+                The breach exposed approximately 32 million user accounts, with 14.3 million
+                unique plaintext passwords leaked. The passwords were stored unencrypted,
+                making them immediately usable. The resulting password list
+                (<strong>rockyou.txt</strong>) became the most widely used wordlist in
+                security research and penetration testing.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is rockyou.txt and why is it important?</summary>
+              <p>
+                <strong>rockyou.txt</strong> is a password wordlist containing 14.3 million
+                real passwords from the 2009 RockYou breach. It is included by default in
+                <strong>Kali Linux</strong> and is the most commonly used wordlist for
+                dictionary attacks, penetration testing, and security research. It reveals
+                real-world password patterns that help security professionals design better
+                password policies and test system defenses.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What are the most common passwords in the RockYou list?</summary>
+              <p>
+                The most common passwords in the RockYou dataset include
+                <strong>123456</strong>, <strong>12345</strong>,
+                <strong>123456789</strong>, <strong>password</strong>,
+                <strong>iloveyou</strong>, <strong>princess</strong>,
+                <strong>1234567</strong>, <strong>rockyou</strong>,
+                <strong>12345678</strong>, and <strong>abc123</strong>.
+                These simple, predictable passwords made up a significant portion of all
+                accounts — demonstrating why password complexity matters.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is a dictionary attack?</summary>
+              <p>
+                A dictionary attack is a method of breaking into a password-protected system
+                by systematically trying every word in a pre-compiled list of likely passwords
+                (a dictionary or wordlist). Unlike brute force attacks that try every possible
+                combination, dictionary attacks focus on passwords people actually use, making
+                them much faster. The RockYou wordlist is one of the most popular dictionaries
+                used for this purpose by both attackers and security testers.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How can I check if my password is strong enough?</summary>
+              <p>
+                Use a password strength estimator like <strong>zxcvbn</strong> (used in this
+                tool's Strength Test tab) which measures real crack time instead of just
+                checking for character complexity rules. A strong password should take
+                centuries to crack even with fast hashing algorithms. Avoid passwords that
+                appear in known breach lists like rockyou.txt, avoid common patterns like
+                keyboard sequences or dates, and consider using a passphrase of 4+ random words.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is zxcvbn and how does it measure password strength?</summary>
+              <p>
+                <strong>zxcvbn</strong> is an open-source password strength estimator
+                developed by Dropbox and recommended by OWASP. Unlike simple rule-based
+                checkers that just require uppercase + numbers + symbols, zxcvbn detects real
+                attack patterns: dictionary words, keyboard sequences (qwerty, zxcvbn), dates,
+                repeated characters, and l33t substitutions. It estimates actual crack time
+                across different attack scenarios, aligning with
+                <strong>NIST SP 800-63B</strong> guidelines.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
       <!-- SEARCH TAB -->
-      <section id="tab-search" class="tab-panel hidden">
+      <section id="tab-search" class="tab-panel hidden" role="tabpanel" aria-label="Password Search">
         <div class="search-box">
           <input
             type="text"
@@ -224,7 +379,7 @@
       </section>
 
       <!-- BROWSE TAB -->
-      <section id="tab-browse" class="tab-panel hidden">
+      <section id="tab-browse" class="tab-panel hidden" role="tabpanel" aria-label="Browse Passwords">
         <div id="browse-loading" class="loading-state hidden">
           <div class="spinner"></div>
           <span>Loading…</span>
@@ -287,7 +442,7 @@
       </section>
 
       <!-- STRENGTH TEST TAB -->
-      <section id="tab-strength" class="tab-panel hidden">
+      <section id="tab-strength" class="tab-panel hidden" role="tabpanel" aria-label="Password Strength Tester">
         <div class="strength-header">
           <h2 class="section-title">Password Strength Tester</h2>
           <p class="strength-privacy">Your password never leaves your browser</p>
@@ -380,6 +535,25 @@
       </section>
     </main>
 
+    <noscript>
+      <div class="container" style="padding: 2rem 1rem;">
+        <h2>RockYou Explorer — Password Analysis Tool</h2>
+        <p>RockYou Explorer is a free, educational cybersecurity tool for searching, browsing, and analyzing the 14.3 million passwords from the 2009 RockYou data breach — the most widely used password wordlist (rockyou.txt) in security research and penetration testing.</p>
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Password Statistics:</strong> View password length distribution, character class breakdown, and the top 50 most common passwords from the dataset.</li>
+          <li><strong>Search:</strong> Search across all 14.3 million passwords with contains, starts-with, and exact match filters.</li>
+          <li><strong>Browse:</strong> Browse the complete dataset by rank with pagination (5,000 passwords per page).</li>
+          <li><strong>Password Strength Tester:</strong> Test any password using zxcvbn (Dropbox's strength estimator, recommended by OWASP) with real-time crack time estimates across 4 attack scenarios.</li>
+        </ul>
+        <h3>About the RockYou Data Breach</h3>
+        <p>The RockYou data breach occurred in December 2009 when hackers exploited a SQL injection vulnerability in the RockYou social application platform, exposing 32 million user accounts. The passwords were stored in plaintext, and the resulting 14.3 million unique password list (rockyou.txt) became the standard wordlist for dictionary attacks and penetration testing. It is included by default in Kali Linux.</p>
+        <h3>Common Passwords</h3>
+        <p>The most common passwords in the RockYou dataset include: 123456, 12345, 123456789, password, iloveyou, princess, 1234567, rockyou, 12345678, and abc123.</p>
+        <p>This tool requires JavaScript to function. Please enable JavaScript in your browser.</p>
+      </div>
+    </noscript>
+
     <footer class="site-footer">
       <div class="container">
         <p>
@@ -389,6 +563,8 @@
         </p>
         <div class="footer-credit">
           <span>Made for KDG by <a href="https://vinnie.studio" target="_blank" rel="noopener">Studio Vinnie</a></span>
+          <span class="footer-sep">·</span>
+          <a href="https://github.com/VincentPeters/rock-you-dict" target="_blank" rel="noopener" class="footer-github">Open Source on GitHub</a>
         </div>
       </div>
     </footer>
