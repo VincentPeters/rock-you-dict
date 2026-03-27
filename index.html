@@ -460,57 +460,71 @@
           <button id="strength-toggle-vis" class="btn btn-secondary">SHOW</button>
         </div>
 
-        <div class="strength-meter">
-          <div class="strength-meter-segment"></div>
-          <div class="strength-meter-segment"></div>
-          <div class="strength-meter-segment"></div>
-          <div class="strength-meter-segment"></div>
-          <div class="strength-meter-segment"></div>
+        <!-- Verdict group: meter + score + feedback -->
+        <div class="strength-verdict">
+          <div class="strength-meter">
+            <div class="strength-meter-segment"></div>
+            <div class="strength-meter-segment"></div>
+            <div class="strength-meter-segment"></div>
+            <div class="strength-meter-segment"></div>
+            <div class="strength-meter-segment"></div>
+          </div>
+          <div id="strength-score-label" class="strength-score-label"></div>
+          <div id="strength-feedback" class="strength-feedback-box"></div>
         </div>
-        <div id="strength-score-label" class="strength-score-label"></div>
 
         <div id="strength-results" class="hidden">
-          <div class="chart-section">
-            <h3 class="section-title">Crack Time Estimates</h3>
-            <div class="stat-cards crack-time-cards">
-              <div class="stat-card">
-                <div class="stat-value" id="crack-throttled">—</div>
-                <div class="stat-label">Brute Force (Rate Limited)</div>
-                <div class="stat-desc">Login form with lockout/captcha — ~100 guesses/hour before being blocked</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-value" id="crack-unthrottled">—</div>
-                <div class="stat-label">Brute Force (Unlimited)</div>
-                <div class="stat-desc">No rate limiting — ~10 guesses/second against an exposed service</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-value" id="crack-bcrypt">—</div>
-                <div class="stat-label">Dehashed (bcrypt)</div>
-                <div class="stat-desc">Cracking a leaked database with strong hashing — ~10K guesses/second per GPU</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-value" id="crack-md5">—</div>
-                <div class="stat-label">Dehashed (MD5/SHA1)</div>
-                <div class="stat-desc">Cracking a leaked database with weak hashing — ~10 billion guesses/second per GPU</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="chart-section">
-            <h3 class="section-title">Feedback</h3>
-            <div id="strength-feedback"></div>
-          </div>
-
-          <div class="chart-section">
-            <h3 class="section-title">Character Analysis</h3>
-            <div id="char-analysis" class="char-analysis"></div>
-          </div>
-
-          <div class="chart-section rockyou-lookup-section">
-            <h3 class="section-title">RockYou Dataset Lookup</h3>
+          <!-- RockYou lookup — high priority, right after verdict -->
+          <div class="strength-section rockyou-lookup-section">
+            <h3 class="strength-section-title">RockYou Dataset Lookup</h3>
             <div id="rockyou-lookup" class="rockyou-lookup">
               <div class="rockyou-lookup-status" id="rockyou-status">Searching…</div>
             </div>
+          </div>
+
+          <hr class="strength-divider" />
+
+          <!-- Crack times -->
+          <div class="strength-section">
+            <h3 class="strength-section-title">How long to crack</h3>
+            <div class="crack-time-list">
+              <div class="crack-time-row">
+                <div class="crack-time-value" id="crack-throttled">—</div>
+                <div class="crack-time-info">
+                  <div class="crack-time-label">Someone guessing your login</div>
+                  <div class="crack-time-desc">Typical login form with lockout after failed attempts</div>
+                </div>
+              </div>
+              <div class="crack-time-row">
+                <div class="crack-time-value" id="crack-unthrottled">—</div>
+                <div class="crack-time-info">
+                  <div class="crack-time-label">Targeted online attack</div>
+                  <div class="crack-time-desc">No rate limiting, automated guessing against an exposed service</div>
+                </div>
+              </div>
+              <div class="crack-time-row">
+                <div class="crack-time-value" id="crack-bcrypt">—</div>
+                <div class="crack-time-info">
+                  <div class="crack-time-label">Leaked database (strong storage)</div>
+                  <div class="crack-time-desc">Password hash cracking with bcrypt — slow by design</div>
+                </div>
+              </div>
+              <div class="crack-time-row">
+                <div class="crack-time-value" id="crack-md5">—</div>
+                <div class="crack-time-info">
+                  <div class="crack-time-label">Leaked database (weak storage)</div>
+                  <div class="crack-time-desc">Password hash cracking with MD5/SHA1 — billions of guesses per second</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="strength-divider" />
+
+          <!-- Character composition (neutral, no pass/fail) -->
+          <div class="strength-section">
+            <h3 class="strength-section-title">Composition</h3>
+            <div id="char-analysis" class="char-analysis"></div>
           </div>
         </div>
 

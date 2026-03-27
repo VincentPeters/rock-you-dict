@@ -86,19 +86,19 @@
     }
     feedbackEl.innerHTML = feedbackHtml;
 
-    // Character analysis
+    // Character composition (neutral breakdown, no pass/fail)
     var len = password.length;
-    var hasLower = /[a-z]/.test(password);
-    var hasUpper = /[A-Z]/.test(password);
-    var hasDigit = /[0-9]/.test(password);
-    var hasSpecial = /[^a-zA-Z0-9]/.test(password);
+    var lowerCount = (password.match(/[a-z]/g) || []).length;
+    var upperCount = (password.match(/[A-Z]/g) || []).length;
+    var digitCount = (password.match(/[0-9]/g) || []).length;
+    var specialCount = (password.match(/[^a-zA-Z0-9]/g) || []).length;
 
     charAnalysis.innerHTML =
-      '<span class="char-badge">Length: <strong>' + len + '</strong></span>' +
-      '<span class="char-badge ' + (hasLower ? 'has' : 'missing') + '">a-z ' + (hasLower ? '\u2713' : '\u2717') + '</span>' +
-      '<span class="char-badge ' + (hasUpper ? 'has' : 'missing') + '">A-Z ' + (hasUpper ? '\u2713' : '\u2717') + '</span>' +
-      '<span class="char-badge ' + (hasDigit ? 'has' : 'missing') + '">0-9 ' + (hasDigit ? '\u2713' : '\u2717') + '</span>' +
-      '<span class="char-badge ' + (hasSpecial ? 'has' : 'missing') + '">!@# ' + (hasSpecial ? '\u2713' : '\u2717') + '</span>';
+      '<span class="char-badge"><strong>' + len + '</strong> characters</span>' +
+      (lowerCount ? '<span class="char-badge"><strong>' + lowerCount + '</strong> lowercase</span>' : '') +
+      (upperCount ? '<span class="char-badge"><strong>' + upperCount + '</strong> uppercase</span>' : '') +
+      (digitCount ? '<span class="char-badge"><strong>' + digitCount + '</strong> digits</span>' : '') +
+      (specialCount ? '<span class="char-badge"><strong>' + specialCount + '</strong> symbols</span>' : '');
 
     // Trigger debounced RockYou lookup
     scheduleRockyouLookup(password);
@@ -214,6 +214,7 @@
     });
     scoreLabel.textContent = '';
     scoreLabel.className = 'strength-score-label';
+    feedbackEl.innerHTML = '';
     resultsPanel.classList.add('hidden');
 
     // Cancel any pending lookup
